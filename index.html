@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="3jApqZOtScn9SAin-lsRWq71JZSx7ffdME8_0mI-U0U" />
+  <title>Section 179 Depreciation &amp; Buy vs. Lease Calculator (2025–2026) | Setay Labs</title>
+  <meta name="description" content="Calculate your 2025 and 2026 IRS Section 179 deduction, bonus depreciation, 20% MACRS write-off, heavy SUV cap, and after-tax Buy vs. Lease comparison in seconds.">
+  <link rel="canonical" href="https://setaylabs.org/section-179-depreciation-calculator/">
+
+  <meta property="og:title" content="Section 179 Depreciation &amp; Buy vs. Lease Calculator (2025–2026)">
+  <meta property="og:description" content="Model 2025–2026 Section 179 limits, phase-outs, heavy SUV caps, bonus depreciation, and after-tax Buy vs. Lease savings.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://setaylabs.org/section-179-depreciation-calculator/">
+  <meta property="og:site_name" content="Setay Labs">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Section 179 Depreciation &amp; Buy vs. Lease Calculator (2025–2026)">
+  <meta name="twitter:description" content="Calculate IRS Section 179 deductions, bonus depreciation, and after-tax Buy vs. Lease economics.">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7444032522988220" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Section 179 Depreciation & Buy vs. Lease Calculator",
+    "url": "https://setaylabs.org/section-179-depreciation-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Setay Labs",
+      "url": "https://setaylabs.org/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the Section 179 deduction limits for 2025 and 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For 2026, the standard Section 179 maximum deduction cap is $2,560,000 with a dollar-for-dollar phase-out starting at $4,090,000 in total qualifying equipment placed in service. For 2025, the maximum cap is $2,500,000 and the phase-out threshold begins at $4,000,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Heavy SUV (>6,000 lb GVWR) Section 179 cap work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sport utility vehicles with a gross vehicle weight rating (GVWR) above 6,000 pounds but no more than 14,000 pounds are subject to a lower Section 179 cap: $32,000 in 2026 and $31,300 in 2025. Remaining qualifying basis above the SUV cap may still qualify for bonus depreciation and regular 5-year MACRS depreciation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I combine Section 179, Bonus Depreciation, and MACRS in the same year?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. IRS ordering rules apply Section 179 first up to your available cap, followed by bonus depreciation on the remaining qualifying basis, and finally standard first-year MACRS depreciation (typically 20% for 5-year property under the half-year convention) on any remaining undepreciated basis."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if my business use is less than 100%?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To claim Section 179 or bonus depreciation, an asset must be used more than 50% for qualified business purposes. Your qualifying basis is multiplied by your business-use percentage (for example, 80% business use on a $45,000 van yields a $36,000 qualifying basis)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Buy vs. Lease comparison account for taxes and resale value?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Buying reduces your net cost by your first-year tax savings and your expected resale or residual value at the end of the term. Leasing deducts lease payments over time at your marginal tax rate scaled by business-use percentage, without building equity in a residual asset."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Section 179 require the equipment to be placed in service by December 31?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Simply ordering or paying for equipment is not enough. To claim Section 179 for a given tax year, the asset must be delivered, installed, and ready and available for its intended business use on or before December 31 of that tax year."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #1E293B;
+      --text-muted: #475569;
+      --accent: #0F4C81;
+      --accent-hover: #0B3A63;
+      --accent-soft: #EFF6FF;
+      --pass: #0F766E;
+      --pass-soft: #F0FDFA;
+      --warn: #B45309;
+      --warn-soft: #FFFBEB;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-pill: 9999px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .site-nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .site-nav-links { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .site-nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .site-nav-links a:hover, .site-nav-links a:focus-visible {
+      background-color: var(--bg-subtle);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .page-header { margin-bottom: 20px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+    .subtitle { margin: 0; color: var(--text-muted); font-size: 1rem; max-width: 78ch; }
+
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; align-items: center; }
+    .preset-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-right: 4px; }
+    .preset-btn {
+      appearance: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-card);
+    }
+    .preset-btn:hover, .preset-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      outline: none;
+    }
+    .preset-btn.active { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .section-group { margin-bottom: 18px; }
+    .section-group:last-child { margin-bottom: 0; }
+    .group-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 6px; }
+    .field-hint { font-size: 0.78rem; color: var(--text-muted); font-weight: 400; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-prefix, .input-suffix { position: absolute; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); pointer-events: none; }
+    .input-prefix { left: 12px; }
+    .input-suffix { right: 12px; }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 0.96rem;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input.has-prefix { padding-left: 26px; }
+    input.has-suffix { padding-right: 34px; }
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .checkbox-row span { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); }
+
+    .status-banner { padding: 12px 14px; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; border: 1px solid transparent; }
+    .status-pass { background-color: var(--pass-soft); color: var(--pass); border-color: #99F6E4; }
+    .status-warn { background-color: var(--warn-soft); color: var(--warn); border-color: #FDE68A; }
+    .status-danger { background-color: var(--danger-soft); color: var(--danger); border-color: #FECACA; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi-card { background-color: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
+    .kpi-card.highlight { background-color: var(--accent-soft); border-color: #BFDBFE; }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi-value { font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.2; word-break: break-word; }
+    .kpi-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
+
+    .diagram-box { background-color: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 18px; }
+    .diagram-title { font-size: 0.84rem; font-weight: 700; color: var(--text-secondary); margin: 0 0 8px; }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background-color: var(--bg-subtle); color: var(--text-secondary); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    tr.total-row td { font-weight: 800; color: var(--accent); background-color: var(--accent-soft); }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary { background-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover, .btn-primary:focus-visible { background-color: var(--accent-hover); outline: none; }
+    .btn-secondary { background-color: var(--bg-card); color: var(--text-secondary); border-color: var(--border-strong); }
+    .btn-secondary:hover, .btn-secondary:focus-visible { background-color: var(--bg-subtle); border-color: var(--accent); color: var(--accent); outline: none; }
+
+    .guide-content {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 28px;
+    }
+    .guide-content h2 { margin: 28px 0 12px; font-size: 1.35rem; color: var(--text-primary); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .guide-content h2:first-child { margin-top: 0; }
+    .guide-content h3 { margin: 20px 0 8px; font-size: 1.08rem; color: var(--accent); }
+    .guide-content p { margin: 0 0 14px; color: var(--text-secondary); }
+    .guide-content ul, .guide-content ol { margin: 0 0 16px; padding-left: 22px; color: var(--text-secondary); }
+    .guide-content li { margin-bottom: 6px; }
+    .callout-box { background-color: var(--bg-subtle); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 16px 0; font-size: 0.94rem; color: var(--text-secondary); }
+    .example-card { background-color: var(--bg-canvas); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+
+    .portfolio-bar { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-card); margin-bottom: 24px; }
+    .portfolio-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0 0 10px; }
+    .portfolio-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .portfolio-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .portfolio-pill:hover, .portfolio-pill:focus-visible { border-color: var(--accent); color: var(--accent); background-color: var(--accent-soft); outline: none; }
+    .portfolio-pill.current { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 20px 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; font-size: 0.88rem; color: var(--text-muted); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .footer-links a:hover, .footer-links a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+    .mobile-quick-dock { display: none; }
+
+    @media (max-width: 860px) {
+      .calc-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom: 96px; }
+      .form-grid, .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      .guide-content { padding: 18px; }
+      .mobile-quick-dock {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 50;
+        background-color: var(--bg-card);
+        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+        padding: 10px 14px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .dock-metric { display: flex; flex-direction: column; min-width: 0; }
+      .dock-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+      .dock-val { font-size: 1rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="site-nav-brand" href="https://setaylabs.org/">Setay Labs</a>
+      <div class="site-nav-links">
+        <a href="https://setaylabs.org/#calculators">Calculators</a>
+        <a href="https://setaylabs.org/#electrical-trades">Electrical &amp; Trades</a>
+        <a href="https://setaylabs.org/#finance-tax">Finance &amp; Tax</a>
+        <a href="https://setaylabs.org/guides/">Guides</a>
+        <a href="https://setaylabs.org/about/">About</a>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <span class="eyebrow">Finance &amp; Tax Engineering</span>
+      <h1>Section 179 Depreciation &amp; Buy vs. Lease Calculator</h1>
+      <p class="subtitle">Model 2025 and 2026 IRS Section 179 deduction caps, phase-out reductions, heavy SUV (&gt;6,000 lb GVWR) limits, bonus depreciation, first-year 20% MACRS, and after-tax Buy vs. Lease economics.</p>
+    </header>
+
+    <div class="preset-bar" role="group" aria-label="Quick presets">
+      <span class="preset-label">Presets:</span>
+      <button type="button" class="preset-btn active" data-preset="cnc">$125k CNC/Machinery 2026</button>
+      <button type="button" class="preset-btn" data-preset="suv">$85k Heavy SUV &gt;6,000 lb GVWR</button>
+      <button type="button" class="preset-btn" data-preset="phaseout">$4.2M Phase-Out Test</button>
+      <button type="button" class="preset-btn" data-preset="van">$45k Work Van 80% Biz Use</button>
+    </div>
+
+    <main class="calc-grid">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading" class="card-title">Equipment, Tax &amp; Lease Inputs</h2>
+
+        <div class="section-group">
+          <h3 class="group-heading">Asset &amp; Tax Profile</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="taxYear">Tax Year</label>
+              <select id="taxYear">
+                <option value="2026" selected>2026 ($2.56M Cap)</option>
+                <option value="2025">2025 ($2.50M Cap)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="marginalTaxRatePct">Marginal Tax Rate <span class="field-hint">10%–55%</span></label>
+              <div class="input-wrap">
+                <input id="marginalTaxRatePct" type="number" min="10" max="55" step="1" value="32" class="has-suffix">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="equipmentCost">Equipment Cost <span class="field-hint">$100–$10M</span></label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="equipmentCost" type="number" min="100" max="10000000" step="100" value="125000" class="has-prefix">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="otherQualifyingPurchases">Other Qualifying Purchases</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="otherQualifyingPurchases" type="number" min="0" max="10000000" step="1000" value="0" class="has-prefix">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="businessUsePct">Business Use % <span class="field-hint">50%–100%</span></label>
+              <div class="input-wrap">
+                <input id="businessUsePct" type="number" min="50" max="100" step="1" value="100" class="has-suffix">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bonusDepreciationPct">Bonus Depreciation % <span class="field-hint">0%–100%</span></label>
+              <div class="input-wrap">
+                <input id="bonusDepreciationPct" type="number" min="0" max="100" step="5" value="100" class="has-suffix">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+
+            <div class="field field-full">
+              <label class="checkbox-row" for="isHeavySuv">
+                <input id="isHeavySuv" type="checkbox">
+                <span>Heavy SUV (&gt;6,000 lb to 14,000 lb GVWR) — Applies IRS SUV Cap ($32,000 for 2026 / $31,300 for 2025)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-group">
+          <h3 class="group-heading">Lease &amp; Resale Comparison</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="monthlyLeasePayment">Monthly Lease Payment</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="monthlyLeasePayment" type="number" min="0" max="100000" step="50" value="2650" class="has-prefix">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="leaseTermMonths">Lease Term <span class="field-hint">12–84 mo</span></label>
+              <div class="input-wrap">
+                <input id="leaseTermMonths" type="number" min="12" max="84" step="6" value="60" class="has-suffix">
+                <span class="input-suffix">mo</span>
+              </div>
+            </div>
+
+            <div class="field field-full">
+              <label for="leaseResidualValue">Expected Resale / Residual Value at End of Term</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="leaseResidualValue" type="number" min="0" max="5000000" step="500" value="15000" class="has-prefix">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="copyLinkBtn" class="btn btn-primary">Copy Shareable Link</button>
+          <button type="button" id="copySpecBtn" class="btn btn-secondary">Copy Spec Sheet</button>
+          <button type="button" id="resetBtn" class="btn btn-secondary">Reset Defaults</button>
+        </div>
+        <p id="copyStatus" class="field-hint" style="margin: 8px 0 0; min-height: 1.2em;" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 id="results-heading" class="card-title">First-Year Write-Off &amp; Buy vs. Lease</h2>
+
+        <div id="statusBanner" class="status-banner status-pass">
+          Full Section 179 cap available — no phase-out reduction triggered.
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card highlight">
+            <div class="kpi-label">Total First-Year Deduction</div>
+            <div id="kpiTotalDeduction" class="kpi-value">$125,000</div>
+            <div id="kpiDeductionSub" class="kpi-sub">100% of qualifying basis</div>
+          </div>
+
+          <div class="kpi-card highlight">
+            <div class="kpi-label">First-Year Tax Savings</div>
+            <div id="kpiTaxSavings" class="kpi-value">$40,000</div>
+            <div id="kpiTaxSub" class="kpi-sub">At 32% marginal rate</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Net Effective Buy Cost</div>
+            <div id="kpiNetBuyCost" class="kpi-value">$85,000</div>
+            <div id="kpiNetBuySub" class="kpi-sub">$70,000 after $15,000 resale</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Buy vs. Lease Advantage</div>
+            <div id="kpiBuyVsLease" class="kpi-value">$38,120</div>
+            <div id="kpiBuyVsLeaseSub" class="kpi-sub">Buying saves $38,120 vs. leasing</div>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <p class="diagram-title">After-Tax Cost Comparison: Buying vs. Leasing</p>
+          <svg id="comparisonSvg" viewBox="0 0 520 155" role="img" aria-label="Bar chart comparing Net Effective Buy Cost after resale against After-Tax Lease Cost">
+            <rect x="0" y="0" width="520" height="155" fill="#F8FAFC" rx="6"></rect>
+            <text x="14" y="24" font-size="12" font-weight="700" fill="#1E293B">Equipment Purchase (Gross vs. Net After Tax &amp; Resale)</text>
+            <rect x="14" y="34" width="492" height="22" fill="#E2E8F0" rx="4"></rect>
+            <rect id="svgBarNetBuy" x="14" y="34" width="280" height="22" fill="#0F4C81" rx="4"></rect>
+            <rect id="svgBarTaxSave" x="294" y="34" width="140" height="22" fill="#0F766E" rx="0"></rect>
+            <text id="svgBuyLabel" x="14" y="72" font-size="11" font-weight="600" fill="#475569">Net Buy After Resale: $70,000 | First-Year Tax Savings: $40,000</text>
+
+            <text x="14" y="98" font-size="12" font-weight="700" fill="#1E293B">Lease Scenario (After-Tax Total Lease Cost)</text>
+            <rect x="14" y="108" width="492" height="22" fill="#E2E8F0" rx="4"></rect>
+            <rect id="svgBarLease" x="14" y="108" width="380" height="22" fill="#B45309" rx="4"></rect>
+            <text id="svgLeaseLabel" x="14" y="145" font-size="11" font-weight="600" fill="#475569">After-Tax Lease Cost: $108,120 (Gross: $159,000)</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Depreciation &amp; Cash-Flow Line</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Qualifying Business Basis</td>
+                <td id="rowQualifyingBasis" class="num">$125,000</td>
+              </tr>
+              <tr>
+                <td>Total Equipment Placed in Service</td>
+                <td id="rowTotalPlaced" class="num">$125,000</td>
+              </tr>
+              <tr>
+                <td>Phase-Out Cap Reduction</td>
+                <td id="rowPhaseOut" class="num">$0</td>
+              </tr>
+              <tr>
+                <td>Effective Section 179 Cap</td>
+                <td id="rowEffectiveCap" class="num">$2,560,000</td>
+              </tr>
+              <tr>
+                <td>Section 179 Deduction</td>
+                <td id="rowSec179" class="num">$125,000</td>
+              </tr>
+              <tr>
+                <td>Remaining Basis After Section 179</td>
+                <td id="rowRemainingBasis" class="num">$0</td>
+              </tr>
+              <tr>
+                <td>Bonus Depreciation Deduction</td>
+                <td id="rowBonus" class="num">$0</td>
+              </tr>
+              <tr>
+                <td>First-Year MACRS (20% Standard)</td>
+                <td id="rowMacrs" class="num">$0</td>
+              </tr>
+              <tr class="total-row">
+                <td>Total First-Year Tax Deduction</td>
+                <td id="rowTotalFirstYear" class="num">$125,000</td>
+              </tr>
+              <tr>
+                <td>Total Gross Lease Payments</td>
+                <td id="rowLeaseGross" class="num">$159,000</td>
+              </tr>
+              <tr>
+                <td>After-Tax Lease Cost</td>
+                <td id="rowLeaseAfterTax" class="num">$108,120</td>
+              </tr>
+              <tr>
+                <td>Net Buy Cost After Resale Value</td>
+                <td id="rowNetBuyAfterResale" class="num">$70,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <section class="guide-content" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Complete Guide to IRS Section 179 Depreciation &amp; Equipment Financing (2025–2026)</h2>
+      <p>IRS Section 179 allows U.S. businesses, independent contractors, tradespeople, and LLCs to deduct the full purchase price of qualifying equipment, machinery, commercial vehicles, and off-the-shelf software in the year the asset is placed in service, rather than depreciating it slowly over five or seven years. When paired with bonus depreciation and standard Modified Accelerated Cost Recovery System (MACRS) depreciation, Section 179 can dramatically lower your first-year taxable income, preserve working capital, and improve operating cash flow during expansion.</p>
+
+      <div class="callout-box">
+        <strong>Educational Disclaimer:</strong> This calculator and guide provide engineering-grade estimates for planning purposes only and do not constitute formal tax, legal, or CPA advice. Always confirm asset eligibility, business-use documentation, taxable income limitations, and state-level conformity with a licensed tax professional. See our <a href="https://setaylabs.org/terms/">Terms of Use</a> for full details.
+      </div>
+
+      <h2>2025 vs. 2026 Section 179 Limits &amp; Phase-Out Rules</h2>
+      <p>Congress indexes Section 179 dollar thresholds for inflation each tax year. Knowing both the maximum deduction cap and the investment phase-out threshold is essential before timing large year-end capital expenditures or splitting orders across calendar years:</p>
+      <ul>
+        <li><strong>2026 Tax Year Limits:</strong> The maximum Section 179 deduction is <strong>$2,560,000</strong>. The dollar-for-dollar phase-out begins once total qualifying equipment placed in service during the year exceeds <strong>$4,090,000</strong>. Heavy SUVs (6,001 to 14,000 lb GVWR) are capped at <strong>$32,000</strong>.</li>
+        <li><strong>2025 Tax Year Limits:</strong> The maximum Section 179 deduction is <strong>$2,500,000</strong>, with the phase-out starting at <strong>$4,000,000</strong>. Heavy SUVs are capped at <strong>$31,300</strong>.</li>
+      </ul>
+      <p>The investment phase-out works dollar-for-dollar: if your business places $4,200,000 of qualifying machinery into service in 2026, you exceed the $4,090,000 threshold by $110,000. Your available Section 179 cap drops from $2,560,000 to $2,450,000. Once total placed-in-service purchases reach $6,650,000 in 2026, the Section 179 allowance phases out completely to zero, leaving bonus depreciation and MACRS as your primary cost-recovery tools.</p>
+
+      <h2>What Property Qualifies for Section 179?</h2>
+      <p>To qualify for Section 179 expensing, the asset must be tangible personal property (or certain qualified improvement property) purchased for active use in your trade or business, and it must be used more than 50% for qualified business purposes in the first year:</p>
+      <ul>
+        <li><strong>Machinery &amp; Shop Equipment:</strong> CNC mills, lathes, welders, diagnostic rigs, commercial HVAC units, compressors, and manufacturing lines.</li>
+        <li><strong>Commercial Vehicles &amp; Work Vans:</strong> Cargo vans, box trucks, pickup trucks with a bed length of at least six feet, and heavy equipment trailers.</li>
+        <li><strong>Heavy SUVs (&gt;6,000 lb to 14,000 lb GVWR):</strong> Full-size SUVs and crossovers above 6,000 lb GVWR are eligible but subject to the annual IRS heavy SUV cap ($32,000 in 2026; $31,300 in 2025) rather than the full equipment cap.</li>
+        <li><strong>Computers &amp; Off-the-Shelf Software:</strong> Workstations, servers, CAD/CAM licenses, and non-custom business software placed in service during the tax year.</li>
+        <li><strong>Used Equipment:</strong> Unlike older tax rules, both new and used equipment qualify for Section 179 and bonus depreciation, provided the property is new to your business and acquired by purchase from an unrelated party.</li>
+      </ul>
+
+      <h2>The 3-Step First-Year Depreciation Stack</h2>
+      <p>When you buy qualifying business property, the IRS applies first-year deductions in a strict three-tier sequence. Understanding this stack prevents double-counting and shows why even capped assets like heavy SUVs still generate large first-year write-offs:</p>
+      <ol>
+        <li><strong>Step 1 — Section 179 Expensing:</strong> Applied first to your qualifying business basis (equipment cost multiplied by business-use percentage), up to your effective Section 179 cap after any phase-out or heavy SUV limit.</li>
+        <li><strong>Step 2 — Bonus Depreciation:</strong> Any remaining basis after Section 179 is multiplied by the applicable bonus depreciation percentage. You can model 0% to 100% bonus depreciation depending on the asset class, acquisition date, and current statutory schedule.</li>
+        <li><strong>Step 3 — Standard First-Year MACRS:</strong> Any basis still remaining after Section 179 and bonus depreciation enters the standard MACRS schedule. For 5-year property (computers, vehicles, light machinery) under the half-year convention, Year 1 MACRS is <strong>20%</strong> of the remaining undepreciated basis.</li>
+      </ol>
+
+      <h2>Buy vs. Lease Economics: After-Tax Cash Flow</h2>
+      <p>Equipment dealers often pitch leasing as a way to preserve cash, while tax advisors highlight the upfront write-off of buying. A fair comparison must look at total after-tax cash outflow over the full term, including equity retained at the end:</p>
+      <ul>
+        <li><strong>Buying Net Effective Cost:</strong> You pay the equipment purchase price upfront (or finance it), receive an immediate first-year tax shield equal to your total first-year deduction multiplied by your marginal tax rate, and retain ownership of an asset with a real resale or trade-in value at the end of the term.</li>
+        <li><strong>Leasing After-Tax Cost:</strong> You pay monthly lease installments over the lease term. Each payment is deductible as an ordinary business expense, scaled by your marginal tax rate and your business-use percentage. However, at the end of the lease, you return the equipment and own zero residual equity.</li>
+      </ul>
+      <p>This calculator computes <code>netBuyAfterResale = (equipmentCost - firstYearTaxSavings) - leaseResidualValue</code> and compares it directly against <code>leaseAfterTaxCost = totalLeaseGross * (1 - marginalTaxRate * businessUse)</code>. When <code>buyVsLeaseDelta</code> is positive, buying wins on total after-tax economics; when negative, leasing wins.</p>
+
+      <h2>Important Guardrails: Taxable Income Limit &amp; State Conformity</h2>
+      <p>Before finalizing a year-end purchase solely for tax savings, keep two practical guardrails in mind. First, your Section 179 deduction cannot exceed your total taxable business income for the year; any excess Section 179 deduction carries forward indefinitely to future tax years, whereas bonus depreciation can create or increase a net operating loss. Second, several states—including California, New York, and New Jersey—decouple from federal Section 179 limits or disallow federal bonus depreciation, meaning your state tax savings may differ from your federal estimate.</p>
+
+      <h2>Worked Examples (Verified Against Calculator Math)</h2>
+
+      <div class="example-card">
+        <h3>Example 1: $125,000 CNC Machine Shop Purchase (2026)</h3>
+        <p>A fabrication shop purchases a $125,000 CNC milling machine in 2026 with 100% business use, $0 in other qualifying purchases, and a 32% marginal tax rate. They compare buying against a 60-month lease at $2,650 per mo with an expected $15,000 resale value after 5 years.</p>
+        <ul>
+          <li><strong>Qualifying Basis:</strong> $125,000 &times; 100% = $125,000.</li>
+          <li><strong>Section 179 Deduction:</strong> $125,000 (well under the $2,560,000 cap).</li>
+          <li><strong>First-Year Tax Savings:</strong> $125,000 &times; 32% = <strong>$40,000</strong>.</li>
+          <li><strong>Net Effective Buy Cost:</strong> $125,000 &minus; $40,000 = <strong>$85,000</strong> (or <strong>$70,000</strong> net after $15,000 resale).</li>
+          <li><strong>After-Tax Lease Cost:</strong> ($2,650 &times; 60) &times; (1 &minus; 0.32) = $159,000 &times; 0.68 = <strong>$108,120</strong>.</li>
+          <li><strong>Result:</strong> Buying beats leasing by <strong>$38,120</strong> after taxes and resale value.</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>Example 2: $85,000 Heavy SUV (&gt;6,000 lb GVWR) in 2026</h3>
+        <p>A contractor buys an $85,000 heavy SUV (GVWR 7,200 lb) used 100% for site supervision in 2026, at a 32% marginal tax rate and 100% bonus depreciation. Lease alternative: $1,650 per mo for 60 months with $22,000 residual value.</p>
+        <ul>
+          <li><strong>Effective Section 179 Cap:</strong> Capped at <strong>$32,000</strong> for heavy SUVs in 2026.</li>
+          <li><strong>Remaining Basis After Section 179:</strong> $85,000 &minus; $32,000 = $53,000.</li>
+          <li><strong>Bonus Depreciation (100%):</strong> $53,000 &times; 100% = $53,000.</li>
+          <li><strong>Total First-Year Deduction:</strong> $32,000 + $53,000 = <strong>$85,000</strong>.</li>
+          <li><strong>First-Year Tax Savings:</strong> $85,000 &times; 32% = <strong>$27,200</strong>.</li>
+          <li><strong>Net Buy Cost After Resale:</strong> ($85,000 &minus; $27,200) &minus; $22,000 = <strong>$35,800</strong> vs. $67,320 after-tax lease (Buying saves <strong>$31,520</strong>).</li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>Example 3: $4,200,000 Phase-Out Stress Test (2026)</h3>
+        <p>A growing logistics company buys a $2,200,000 automated sorting system after already placing $2,000,000 of other qualifying equipment in service during 2026 (total placed in service = $4,200,000), at a 37% marginal tax rate and 100% bonus depreciation.</p>
+        <ul>
+          <li><strong>Phase-Out Reduction:</strong> $4,200,000 &minus; $4,090,000 = <strong>$110,000</strong>.</li>
+          <li><strong>Available Section 179 Cap:</strong> $2,560,000 &minus; $110,000 = <strong>$2,450,000</strong>.</li>
+          <li><strong>Section 179 Deduction:</strong> min($2,200,000, $2,450,000) = <strong>$2,200,000</strong>.</li>
+          <li><strong>First-Year Tax Savings:</strong> $2,200,000 &times; 37% = <strong>$814,000</strong>.</li>
+          <li><strong>Net Effective Buy Cost:</strong> $2,200,000 &minus; $814,000 = <strong>$1,386,000</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>What are the Section 179 deduction limits for 2025 and 2026?</h3>
+        <p>For 2026, the standard Section 179 maximum deduction cap is $2,560,000 with a dollar-for-dollar phase-out starting at $4,090,000 in total qualifying equipment placed in service. For 2025, the maximum cap is $2,500,000 and the phase-out threshold begins at $4,000,000.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How does the Heavy SUV (&gt;6,000 lb GVWR) Section 179 cap work?</h3>
+        <p>Sport utility vehicles with a gross vehicle weight rating (GVWR) above 6,000 pounds but no more than 14,000 pounds are subject to a lower Section 179 cap: $32,000 in 2026 and $31,300 in 2025. Remaining qualifying basis above the SUV cap may still qualify for bonus depreciation and regular 5-year MACRS depreciation.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I combine Section 179, Bonus Depreciation, and MACRS in the same year?</h3>
+        <p>Yes. IRS ordering rules apply Section 179 first up to your available cap, followed by bonus depreciation on the remaining qualifying basis, and finally standard first-year MACRS depreciation (typically 20% for 5-year property under the half-year convention) on any remaining undepreciated basis.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What happens if my business use is less than 100%?</h3>
+        <p>To claim Section 179 or bonus depreciation, an asset must be used more than 50% for qualified business purposes. Your qualifying basis is multiplied by your business-use percentage (for example, 80% business use on a $45,000 van yields a $36,000 qualifying basis).</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How does the Buy vs. Lease comparison account for taxes and resale value?</h3>
+        <p>Buying reduces your net cost by your first-year tax savings and your expected resale or residual value at the end of the term. Leasing deducts lease payments over time at your marginal tax rate scaled by business-use percentage, without building equity in a residual asset.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does Section 179 require the equipment to be placed in service by December 31?</h3>
+        <p>Yes. Simply ordering or paying for equipment is not enough. To claim Section 179 for a given tax year, the asset must be delivered, installed, and ready and available for its intended business use on or before December 31 of that tax year.</p>
+      </div>
+
+      <h2>Official IRS Sources &amp; References</h2>
+      <ul>
+        <li><a href="https://www.irs.gov/pub946" target="_blank" rel="noopener noreferrer">IRS Publication 946: How To Depreciate Property</a></li>
+        <li><a href="https://www.irs.gov/taxtopics/tc704" target="_blank" rel="noopener noreferrer">IRS Tax Topic No. 704: Depreciation</a></li>
+        <li><a href="https://www.irs.gov/forms-pubs/guide-to-business-expense-resources" target="_blank" rel="noopener noreferrer">IRS Guide to Business Expense Resources</a></li>
+        <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" target="_blank" rel="noopener noreferrer">IRS Small Business &amp; Self-Employed Estimated Taxes</a></li>
+      </ul>
+    </section>
+
+    <nav class="portfolio-bar" aria-label="Setay Labs Calculator Portfolio">
+      <p class="portfolio-title">Explore All Setay Labs Calculators</p>
+      <div class="portfolio-pills">
+        <a class="portfolio-pill" href="https://setaylabs.org/">Setay Labs Home</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/solar-battery-calculator/">Solar &amp; Battery Bank</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/ev-charger-breaker-calculator/">EV Charger Breaker &amp; Panel</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/mini-split-btu-calculator/">Mini-Split BTU &amp; Tonnage</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/voltage-drop-wire-size-calculator/">NEC Voltage Drop &amp; Wire Size</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/roof-snow-load-calculator/">Roof Snow Load</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/concrete-slab-bag-calculator/">Concrete Slab &amp; Bags</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/freelance-hourly-rate-calculator/">Freelance Hourly &amp; Day Rate</a>
+        <a class="portfolio-pill current" href="https://setaylabs.org/section-179-depreciation-calculator/" aria-current="page">Section 179 Depreciation</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/mileage-per-diem-deduction-calculator/">1099 Mileage &amp; Per Diem</a>
+        <a class="portfolio-pill" href="https://setaylabs.org/prorated-salary-calculator/">Prorated Salary &amp; Paycheck</a>
+      </div>
+    </nav>
+
+    <footer class="site-footer">
+      <div>&copy; 2026 Setay Labs. Precision engineering &amp; tax utilities.</div>
+      <div class="footer-links">
+        <a href="https://setaylabs.org/about/">About</a>
+        <a href="https://setaylabs.org/contact/">Contact</a>
+        <a href="https://setaylabs.org/privacy/">Privacy &amp; Cookie Policy</a>
+        <a href="https://setaylabs.org/terms/">Terms of Use</a>
+        <a href="https://setaylabs.org/advertising-disclosure/">Advertising &amp; Affiliate Disclosure</a>
+      </div>
+    </footer>
+  </div>
+
+  <aside class="mobile-quick-dock" aria-label="Quick calculation summary">
+    <div class="dock-metric">
+      <span class="dock-label">1st-Yr Deduction</span>
+      <span id="dockDeduction" class="dock-val">$125,000</span>
+    </div>
+    <div class="dock-metric">
+      <span class="dock-label">Tax Savings</span>
+      <span id="dockSavings" class="dock-val">$40,000</span>
+    </div>
+    <div class="dock-metric">
+      <span class="dock-label">Buy Advantage</span>
+      <span id="dockAdvantage" class="dock-val">$38,120</span>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var IRS_CAPS = {
+        2026: { maxCap: 2560000, phaseOutStart: 4090000, heavySuvCap: 32000 },
+        2025: { maxCap: 2500000, phaseOutStart: 4000000, heavySuvCap: 31300 }
+      };
+
+      var DEFAULTS = {
+        taxYear: 2026,
+        equipmentCost: 125000,
+        otherQualifyingPurchases: 0,
+        businessUsePct: 100,
+        isHeavySuv: false,
+        bonusDepreciationPct: 100,
+        marginalTaxRatePct: 32,
+        monthlyLeasePayment: 2650,
+        leaseTermMonths: 60,
+        leaseResidualValue: 15000
+      };
+
+      var PRESETS = {
+        cnc: {
+          taxYear: 2026,
+          equipmentCost: 125000,
+          otherQualifyingPurchases: 0,
+          businessUsePct: 100,
+          isHeavySuv: false,
+          bonusDepreciationPct: 100,
+          marginalTaxRatePct: 32,
+          monthlyLeasePayment: 2650,
+          leaseTermMonths: 60,
+          leaseResidualValue: 15000
+        },
+        suv: {
+          taxYear: 2026,
+          equipmentCost: 85000,
+          otherQualifyingPurchases: 0,
+          businessUsePct: 100,
+          isHeavySuv: true,
+          bonusDepreciationPct: 100,
+          marginalTaxRatePct: 32,
+          monthlyLeasePayment: 1650,
+          leaseTermMonths: 60,
+          leaseResidualValue: 22000
+        },
+        phaseout: {
+          taxYear: 2026,
+          equipmentCost: 2200000,
+          otherQualifyingPurchases: 2000000,
+          businessUsePct: 100,
+          isHeavySuv: false,
+          bonusDepreciationPct: 100,
+          marginalTaxRatePct: 37,
+          monthlyLeasePayment: 42000,
+          leaseTermMonths: 60,
+          leaseResidualValue: 350000
+        },
+        van: {
+          taxYear: 2026,
+          equipmentCost: 45000,
+          otherQualifyingPurchases: 0,
+          businessUsePct: 80,
+          isHeavySuv: false,
+          bonusDepreciationPct: 100,
+          marginalTaxRatePct: 24,
+          monthlyLeasePayment: 890,
+          leaseTermMonths: 48,
+          leaseResidualValue: 12000
+        }
+      };
+
+      function clamp(val, min, max, fallback) {
+        var n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        if (n < min) return min;
+        if (n > max) return max;
+        return n;
+      }
+
+      function normalizeInputs(raw) {
+        var src = raw || {};
+        var yearNum = Number(src.taxYear) === 2025 ? 2025 : 2026;
+        return {
+          taxYear: yearNum,
+          equipmentCost: clamp(src.equipmentCost, 100, 10000000, DEFAULTS.equipmentCost),
+          otherQualifyingPurchases: clamp(src.otherQualifyingPurchases, 0, 10000000, DEFAULTS.otherQualifyingPurchases),
+          businessUsePct: clamp(src.businessUsePct, 50, 100, DEFAULTS.businessUsePct),
+          isHeavySuv: Boolean(src.isHeavySuv === true || src.isHeavySuv === 'true' || src.isHeavySuv === '1'),
+          bonusDepreciationPct: clamp(src.bonusDepreciationPct, 0, 100, DEFAULTS.bonusDepreciationPct),
+          marginalTaxRatePct: clamp(src.marginalTaxRatePct, 10, 55, DEFAULTS.marginalTaxRatePct),
+          monthlyLeasePayment: clamp(src.monthlyLeasePayment, 0, 100000, DEFAULTS.monthlyLeasePayment),
+          leaseTermMonths: Math.round(clamp(src.leaseTermMonths, 12, 84, DEFAULTS.leaseTermMonths)),
+          leaseResidualValue: clamp(src.leaseResidualValue, 0, 5000000, DEFAULTS.leaseResidualValue)
+        };
+      }
+
+      function calculate(raw) {
+        var inputs = normalizeInputs(raw);
+        var caps = IRS_CAPS[inputs.taxYear];
+
+        var qualifyingBasis = inputs.equipmentCost * (inputs.businessUsePct / 100);
+        var totalPlacedInService = inputs.equipmentCost + inputs.otherQualifyingPurchases;
+        var phaseOutReduction = Math.max(0, totalPlacedInService - caps.phaseOutStart);
+        var availableCap = Math.max(0, caps.maxCap - phaseOutReduction);
+        var effectiveCap = inputs.isHeavySuv ? Math.min(availableCap, caps.heavySuvCap) : availableCap;
+
+        var sec179Deduction = Math.min(qualifyingBasis, effectiveCap);
+        var remainingAfter179 = Math.max(0, qualifyingBasis - sec179Deduction);
+        var bonusDeduction = remainingAfter179 * (inputs.bonusDepreciationPct / 100);
+        var firstYearMacrs = Math.max(0, remainingAfter179 - bonusDeduction) * 0.20;
+        var totalFirstYearDeduction = sec179Deduction + bonusDeduction + firstYearMacrs;
+        var firstYearTaxSavings = totalFirstYearDeduction * (inputs.marginalTaxRatePct / 100);
+        var netEffectiveBuyCost = inputs.equipmentCost - firstYearTaxSavings;
+
+        var totalLeaseGross = inputs.monthlyLeasePayment * inputs.leaseTermMonths;
+        var leaseAfterTaxCost = totalLeaseGross * (1 - (inputs.marginalTaxRatePct / 100) * (inputs.businessUsePct / 100));
+        var netBuyAfterResale = netEffectiveBuyCost - inputs.leaseResidualValue;
+        var buyVsLeaseDelta = leaseAfterTaxCost - netBuyAfterResale;
+
+        return {
+          inputs: inputs,
+          caps: caps,
+          qualifyingBasis: qualifyingBasis,
+          totalPlacedInService: totalPlacedInService,
+          phaseOutReduction: phaseOutReduction,
+          availableCap: availableCap,
+          effectiveCap: effectiveCap,
+          sec179Deduction: sec179Deduction,
+          remainingAfter179: remainingAfter179,
+          bonusDeduction: bonusDeduction,
+          firstYearMacrs: firstYearMacrs,
+          totalFirstYearDeduction: totalFirstYearDeduction,
+          firstYearTaxSavings: firstYearTaxSavings,
+          netEffectiveBuyCost: netEffectiveBuyCost,
+          totalLeaseGross: totalLeaseGross,
+          leaseAfterTaxCost: leaseAfterTaxCost,
+          netBuyAfterResale: netBuyAfterResale,
+          buyVsLeaseDelta: buyVsLeaseDelta
+        };
+      }
+
+      function serializeParams(raw) {
+        var inp = normalizeInputs(raw);
+        var params = new URLSearchParams();
+        params.set('year', String(inp.taxYear));
+        params.set('cost', String(inp.equipmentCost));
+        params.set('other', String(inp.otherQualifyingPurchases));
+        params.set('biz', String(inp.businessUsePct));
+        params.set('suv', inp.isHeavySuv ? '1' : '0');
+        params.set('bonus', String(inp.bonusDepreciationPct));
+        params.set('rate', String(inp.marginalTaxRatePct));
+        params.set('lease', String(inp.monthlyLeasePayment));
+        params.set('term', String(inp.leaseTermMonths));
+        params.set('res', String(inp.leaseResidualValue));
+        return params.toString();
+      }
+
+      function parseParams(searchStr) {
+        var params = new URLSearchParams(searchStr || '');
+        if (!params.toString()) return normalizeInputs(DEFAULTS);
+        return normalizeInputs({
+          taxYear: params.has('year') ? Number(params.get('year')) : DEFAULTS.taxYear,
+          equipmentCost: params.has('cost') ? Number(params.get('cost')) : DEFAULTS.equipmentCost,
+          otherQualifyingPurchases: params.has('other') ? Number(params.get('other')) : DEFAULTS.otherQualifyingPurchases,
+          businessUsePct: params.has('biz') ? Number(params.get('biz')) : DEFAULTS.businessUsePct,
+          isHeavySuv: params.get('suv') === '1' || params.get('suv') === 'true',
+          bonusDepreciationPct: params.has('bonus') ? Number(params.get('bonus')) : DEFAULTS.bonusDepreciationPct,
+          marginalTaxRatePct: params.has('rate') ? Number(params.get('rate')) : DEFAULTS.marginalTaxRatePct,
+          monthlyLeasePayment: params.has('lease') ? Number(params.get('lease')) : DEFAULTS.monthlyLeasePayment,
+          leaseTermMonths: params.has('term') ? Number(params.get('term')) : DEFAULTS.leaseTermMonths,
+          leaseResidualValue: params.has('res') ? Number(params.get('res')) : DEFAULTS.leaseResidualValue
+        });
+      }
+
+      var calcEngine = {
+        IRS_CAPS: IRS_CAPS,
+        DEFAULTS: DEFAULTS,
+        PRESETS: PRESETS,
+        normalizeInputs: normalizeInputs,
+        calculate: calculate,
+        serializeParams: serializeParams,
+        parseParams: parseParams
+      };
+
+      if (typeof window !== 'undefined') {
+        window.calcEngine = calcEngine;
+      }
+
+      if (typeof document === 'undefined') return;
+
+      var fmtMoney = new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      });
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      var fieldIds = [
+        'taxYear',
+        'equipmentCost',
+        'otherQualifyingPurchases',
+        'businessUsePct',
+        'isHeavySuv',
+        'bonusDepreciationPct',
+        'marginalTaxRatePct',
+        'monthlyLeasePayment',
+        'leaseTermMonths',
+        'leaseResidualValue'
+      ];
+
+      function readForm() {
+        return {
+          taxYear: Number($('taxYear').value),
+          equipmentCost: Number($('equipmentCost').value),
+          otherQualifyingPurchases: Number($('otherQualifyingPurchases').value),
+          businessUsePct: Number($('businessUsePct').value),
+          isHeavySuv: $('isHeavySuv').checked,
+          bonusDepreciationPct: Number($('bonusDepreciationPct').value),
+          marginalTaxRatePct: Number($('marginalTaxRatePct').value),
+          monthlyLeasePayment: Number($('monthlyLeasePayment').value),
+          leaseTermMonths: Number($('leaseTermMonths').value),
+          leaseResidualValue: Number($('leaseResidualValue').value)
+        };
+      }
+
+      function writeForm(state) {
+        var norm = normalizeInputs(state);
+        $('taxYear').value = String(norm.taxYear);
+        $('equipmentCost').value = String(norm.equipmentCost);
+        $('otherQualifyingPurchases').value = String(norm.otherQualifyingPurchases);
+        $('businessUsePct').value = String(norm.businessUsePct);
+        $('isHeavySuv').checked = norm.isHeavySuv;
+        $('bonusDepreciationPct').value = String(norm.bonusDepreciationPct);
+        $('marginalTaxRatePct').value = String(norm.marginalTaxRatePct);
+        $('monthlyLeasePayment').value = String(norm.monthlyLeasePayment);
+        $('leaseTermMonths').value = String(norm.leaseTermMonths);
+        $('leaseResidualValue').value = String(norm.leaseResidualValue);
+      }
+
+      function updateSvg(res) {
+        var maxScale = Math.max(res.inputs.equipmentCost, res.leaseAfterTaxCost, 1);
+        var trackW = 492;
+
+        var netBuyClamped = Math.max(0, res.netBuyAfterResale);
+        var buyW = Math.min(trackW, Math.round((netBuyClamped / maxScale) * trackW));
+        var taxW = Math.min(trackW - buyW, Math.round((res.firstYearTaxSavings / maxScale) * trackW));
+        var leaseW = Math.min(trackW, Math.round((Math.max(0, res.leaseAfterTaxCost) / maxScale) * trackW));
+
+        $('svgBarNetBuy').setAttribute('width', String(Math.max(4, buyW)));
+        $('svgBarTaxSave').setAttribute('x', String(14 + Math.max(4, buyW)));
+        $('svgBarTaxSave').setAttribute('width', String(Math.max(0, taxW)));
+        $('svgBarLease').setAttribute('width', String(Math.max(4, leaseW)));
+
+        $('svgBuyLabel').textContent =
+          'Net Buy After Resale: ' + fmtMoney.format(res.netBuyAfterResale) +
+          ' | 1st-Yr Tax Savings: ' + fmtMoney.format(res.firstYearTaxSavings);
+        $('svgLeaseLabel').textContent =
+          'After-Tax Lease Cost: ' + fmtMoney.format(res.leaseAfterTaxCost) +
+          ' (Gross: ' + fmtMoney.format(res.totalLeaseGross) + ')';
+      }
+
+      function render() {
+        var res = calculate(readForm());
+        var inp = res.inputs;
+
+        var banner = $('statusBanner');
+        if (res.availableCap === 0) {
+          banner.className = 'status-banner status-danger';
+          banner.textContent = 'Section 179 cap fully phased out for ' + inp.taxYear + ' (placed in service exceeds ' + fmtMoney.format(res.caps.phaseOutStart + res.caps.maxCap) + ').';
+        } else if (res.phaseOutReduction > 0) {
+          banner.className = 'status-banner status-warn';
+          banner.textContent = 'Phase-out active: ' + fmtMoney.format(res.phaseOutReduction) + ' cap reduction applied for ' + inp.taxYear + '.';
+        } else if (inp.isHeavySuv) {
+          banner.className = 'status-banner status-warn';
+          banner.textContent = 'Heavy SUV cap active (' + fmtMoney.format(res.caps.heavySuvCap) + ' max Section 179 for ' + inp.taxYear + '); excess flows to Bonus & MACRS.';
+        } else {
+          banner.className = 'status-banner status-pass';
+          banner.textContent = 'Full ' + inp.taxYear + ' Section 179 cap available (' + fmtMoney.format(res.caps.maxCap) + ') — no phase-out reduction.';
+        }
+
+        $('kpiTotalDeduction').textContent = fmtMoney.format(res.totalFirstYearDeduction);
+        var pctOfBasis = res.qualifyingBasis > 0 ? Math.round((res.totalFirstYearDeduction / res.qualifyingBasis) * 100) : 0;
+        $('kpiDeductionSub').textContent = pctOfBasis + '% of ' + fmtMoney.format(res.qualifyingBasis) + ' qualifying basis';
+
+        $('kpiTaxSavings').textContent = fmtMoney.format(res.firstYearTaxSavings);
+        $('kpiTaxSub').textContent = 'At ' + inp.marginalTaxRatePct + '% marginal tax rate';
+
+        $('kpiNetBuyCost').textContent = fmtMoney.format(res.netEffectiveBuyCost);
+        $('kpiNetBuySub').textContent = fmtMoney.format(res.netBuyAfterResale) + ' net after ' + fmtMoney.format(inp.leaseResidualValue) + ' resale';
+
+        var absDelta = Math.abs(res.buyVsLeaseDelta);
+        $('kpiBuyVsLease').textContent = fmtMoney.format(absDelta);
+        if (res.buyVsLeaseDelta >= 0) {
+          $('kpiBuyVsLease').style.color = '#0F766E';
+          $('kpiBuyVsLeaseSub').textContent = 'Buying saves ' + fmtMoney.format(absDelta) + ' vs. leasing';
+        } else {
+          $('kpiBuyVsLease').style.color = '#B45309';
+          $('kpiBuyVsLeaseSub').textContent = 'Leasing saves ' + fmtMoney.format(absDelta) + ' vs. buying';
+        }
+
+        $('rowQualifyingBasis').textContent = fmtMoney.format(res.qualifyingBasis);
+        $('rowTotalPlaced').textContent = fmtMoney.format(res.totalPlacedInService);
+        $('rowPhaseOut').textContent = fmtMoney.format(res.phaseOutReduction);
+        $('rowEffectiveCap').textContent = fmtMoney.format(res.effectiveCap);
+        $('rowSec179').textContent = fmtMoney.format(res.sec179Deduction);
+        $('rowRemainingBasis').textContent = fmtMoney.format(res.remainingAfter179);
+        $('rowBonus').textContent = fmtMoney.format(res.bonusDeduction);
+        $('rowMacrs').textContent = fmtMoney.format(res.firstYearMacrs);
+        $('rowTotalFirstYear').textContent = fmtMoney.format(res.totalFirstYearDeduction);
+        $('rowLeaseGross').textContent = fmtMoney.format(res.totalLeaseGross);
+        $('rowLeaseAfterTax').textContent = fmtMoney.format(res.leaseAfterTaxCost);
+        $('rowNetBuyAfterResale').textContent = fmtMoney.format(res.netBuyAfterResale);
+
+        $('dockDeduction').textContent = fmtMoney.format(res.totalFirstYearDeduction);
+        $('dockSavings').textContent = fmtMoney.format(res.firstYearTaxSavings);
+        $('dockAdvantage').textContent = (res.buyVsLeaseDelta >= 0 ? 'Buy +' : 'Lease +') + fmtMoney.format(absDelta);
+
+        updateSvg(res);
+
+        var query = serializeParams(inp);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '?' + query);
+        }
+      }
+
+      if (window.location.search) {
+        writeForm(parseParams(window.location.search));
+      }
+
+      fieldIds.forEach(function (id) {
+        var el = $(id);
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-preset');
+          if (!PRESETS[key]) return;
+          document.querySelectorAll('.preset-btn').forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+          writeForm(PRESETS[key]);
+          render();
+        });
+      });
+
+      $('resetBtn').addEventListener('click', function () {
+        document.querySelectorAll('.preset-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-preset') === 'cnc');
+        });
+        writeForm(DEFAULTS);
+        render();
+        $('copyStatus').textContent = 'Inputs reset to 2026 default scenario.';
+      });
+
+      $('copyLinkBtn').addEventListener('click', function () {
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            $('copyStatus').textContent = 'Shareable URL copied to clipboard.';
+          });
+        }
+      });
+
+      $('copySpecBtn').addEventListener('click', function () {
+        var res = calculate(readForm());
+        var lines = [
+          'Section 179 Depreciation & Buy vs. Lease Spec Sheet (' + res.inputs.taxYear + ')',
+          '------------------------------------------------------------',
+          'Equipment Cost: ' + fmtMoney.format(res.inputs.equipmentCost),
+          'Business Use: ' + res.inputs.businessUsePct + '% | Heavy SUV Cap: ' + (res.inputs.isHeavySuv ? 'Yes' : 'No'),
+          'Qualifying Basis: ' + fmtMoney.format(res.qualifyingBasis),
+          'Effective Section 179 Cap: ' + fmtMoney.format(res.effectiveCap),
+          'Section 179 Deduction: ' + fmtMoney.format(res.sec179Deduction),
+          'Bonus Depreciation (' + res.inputs.bonusDepreciationPct + '%): ' + fmtMoney.format(res.bonusDeduction),
+          'First-Year MACRS (20%): ' + fmtMoney.format(res.firstYearMacrs),
+          'Total First-Year Deduction: ' + fmtMoney.format(res.totalFirstYearDeduction),
+          'First-Year Tax Savings (' + res.inputs.marginalTaxRatePct + '%): ' + fmtMoney.format(res.firstYearTaxSavings),
+          'Net Effective Buy Cost: ' + fmtMoney.format(res.netEffectiveBuyCost),
+          'Net Buy Cost After Resale: ' + fmtMoney.format(res.netBuyAfterResale),
+          'After-Tax Lease Cost (' + res.inputs.leaseTermMonths + ' mo): ' + fmtMoney.format(res.leaseAfterTaxCost),
+          'Buy vs. Lease Delta: ' + fmtMoney.format(res.buyVsLeaseDelta) + (res.buyVsLeaseDelta >= 0 ? ' (Buying wins)' : ' (Leasing wins)'),
+          'Source: ' + window.location.href
+        ];
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines.join('\n')).then(function () {
+            $('copyStatus').textContent = 'Plain-text spec sheet copied to clipboard.';
+          });
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
